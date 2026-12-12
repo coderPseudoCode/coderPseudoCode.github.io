@@ -1,0 +1,833 @@
+<!doctype html>
+<html lang="en" class="dark scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Alpha Sorie Kargbo (@coderPseudoCode) — Software Engineer & Systems
+      Architect
+    </title>
+    <meta
+      name="description"
+      content="Personal engineering profile of Alpha Sorie Kargbo — Software Engineer & Systems Architect specializing in .NET, C#, Next.js, TypeScript, SQL Server, banking integrations, payment gateways, and hybrid cloud infrastructure."
+    />
+    <link
+      rel="shortcut icon"
+      href="https://avatars.githubusercontent.com/coderPseudoCode?v=4"
+      type="image/x-icon"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="./scripts/tailwind.config.js"></script>
+
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body
+    class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-300 bg-grid-pattern selection:bg-sky-500/20 selection:text-sky-400"
+  >
+    <!-- Toast Notification (Replaces alert) -->
+    <div
+      id="toast"
+      role="status"
+      aria-live="polite"
+      class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-slate-900 dark:bg-slate-800 text-white border border-slate-700 px-4 py-3 rounded-xl shadow-xl flex items-center gap-3 text-sm font-medium"
+    >
+      <span id="toast-icon" class="text-emerald-400">
+        <svg
+          class="w-5 h-5"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M5 13l4 4L19 7"
+          />
+        </svg>
+      </span>
+      <span id="toast-message">Copied to clipboard</span>
+    </div>
+
+    <!-- Navigation Header -->
+    <header
+      class="sticky top-0 z-40 backdrop-blur-md bg-white/80 dark:bg-slate-950/80 border-b border-slate-200/80 dark:border-slate-800/80 no-print"
+    >
+      <div
+        class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between"
+      >
+        <a href="#top" class="flex items-center gap-2.5 group">
+          <img
+            src="https://avatars.githubusercontent.com/coderPseudoCode?v=4"
+            alt="Alpha Sorie Kargbo Logo"
+            class="w-9 h-9 rounded border border-r-orange-800 p-[.01] bg-orange-950"
+          />
+
+          <div class="flex flex-col">
+            <span
+              class="font-semibold text-sm tracking-tight text-slate-900 dark:text-white leading-none"
+              >Alpha Sorie Kargbo</span
+            >
+            <span
+              class="font-mono text-xs text-sky-600 dark:text-sky-400 mt-0.5"
+              >@coderPseudoCode</span
+            >
+          </div>
+        </a>
+
+        <!-- Desktop Nav -->
+        <nav
+          class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300"
+        >
+          <a
+            href="#domains"
+            class="hover:text-sky-600 dark:hover:text-sky-400 transition-colors"
+            >Architecture</a
+          >
+          <a
+            href="#stack"
+            class="hover:text-sky-600 dark:hover:text-sky-400 transition-colors"
+            >Tech Stack</a
+          >
+          <a
+            href="#experience"
+            class="hover:text-sky-600 dark:hover:text-sky-400 transition-colors"
+            >Experience</a
+          >
+          <a
+            href="#credentials"
+            class="hover:text-sky-600 dark:hover:text-sky-400 transition-colors"
+            >Education & Credentials</a
+          >
+        </nav>
+
+        <!-- Actions -->
+        <div class="flex items-center gap-2">
+          <button
+            id="theme-toggle"
+            type="button"
+            aria-label="Toggle color theme"
+            class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100/70 dark:bg-slate-900/70 text-slate-700 dark:text-slate-300 hover:border-sky-500/50 transition-colors"
+          >
+            <!-- Sun icon (shown in dark mode) -->
+            <svg
+              id="icon-sun"
+              class="w-4 h-4 hidden dark:block"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+              />
+            </svg>
+            <!-- Moon icon (shown in light mode) -->
+            <svg
+              id="icon-moon"
+              class="w-4 h-4 block dark:hidden"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+          </button>
+
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="Open menu"
+            class="md:hidden p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100/70 dark:bg-slate-900/70 text-slate-700 dark:text-slate-300"
+          >
+            <svg
+              class="w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M4 6h16M4 12h16M4 18h16"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Nav Drawer -->
+      <div
+        id="mobile-menu"
+        class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 py-3 space-y-2 text-sm font-medium"
+      >
+        <a
+          href="#domains"
+          class="block py-2 text-slate-700 dark:text-slate-300 hover:text-sky-500"
+          >Architecture & Domains</a
+        >
+        <a
+          href="#stack"
+          class="block py-2 text-slate-700 dark:text-slate-300 hover:text-sky-500"
+          >Tech Stack</a
+        >
+        <a
+          href="#experience"
+          class="block py-2 text-slate-700 dark:text-slate-300 hover:text-sky-500"
+          >Experience Timeline</a
+        >
+        <a
+          href="#credentials"
+          class="block py-2 text-slate-700 dark:text-slate-300 hover:text-sky-500"
+          >Education & Credentials</a
+        >
+      </div>
+    </header>
+
+    <main
+      id="top"
+      class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:pb-16 space-y-20"
+    >
+      <!-- 1. HERO SECTION -->
+      <section class="relative mt-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-8 space-y-6">
+            <!-- Status Badge -->
+            <div
+              class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20"
+            >
+              <span
+                class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"
+              ></span>
+              Software Engineer @ Access Bank Sierra Leone • Freetown / Makeni
+            </div>
+
+            <div class="space-y-3">
+              <h1
+                class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight"
+              >
+                Alpha Sorie Kargbo
+              </h1>
+              <p
+                class="text-lg sm:text-2xl font-semibold text-transparent bg-clip-text bg-gradient-to-r from-sky-500 to-emerald-400"
+              >
+                Software Engineer &amp; Systems Architect
+              </p>
+            </div>
+
+            <p
+              class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl"
+            >
+              Over
+              <strong class="font-semibold text-slate-900 dark:text-white"
+                >8 years of experience</strong
+              >
+              designing, integrating, and operating mission-critical software
+              across
+              <span class="text-sky-600 dark:text-sky-400 font-medium"
+                >core banking</span
+              >,
+              <span class="text-sky-600 dark:text-sky-400 font-medium"
+                >payment gateways</span
+              >,
+              <span class="text-sky-600 dark:text-sky-400 font-medium"
+                >hybrid cloud infrastructure</span
+              >, and
+              <span class="text-sky-600 dark:text-sky-400 font-medium"
+                >enterprise data ecosystems</span
+              >. Holding an M.Sc. &amp; B.Sc. in Computer Science from Njala
+              University.
+            </p>
+
+            <!-- Action Links & Utilities -->
+            <div class="flex flex-wrap items-center gap-3 pt-1 no-print">
+              <a
+                href="https://github.com/coderPseudoCode"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-950 font-medium text-sm hover:opacity-90 transition-opacity shadow-sm"
+              >
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path
+                    fill-rule="evenodd"
+                    clip-rule="evenodd"
+                    d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+                  />
+                </svg>
+                GitHub
+              </a>
+
+              <a
+                href="https://www.linkedin.com/in/alpha-sorie-kargbo-262998179"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-medium text-sm transition-colors shadow-sm"
+              >
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path
+                    d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"
+                  />
+                </svg>
+                LinkedIn
+              </a>
+
+              <button
+                type="button"
+                onclick="copyEmail()"
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-sky-500 text-slate-800 dark:text-slate-200 font-medium text-sm transition-colors"
+              >
+                <svg
+                  class="w-4 h-4 text-sky-500"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                >
+                  <rect x="9" y="9" width="13" height="13" rx="2" />
+                  <path
+                    d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+                  />
+                </svg>
+                <span>justalphasorie@gmail.com</span>
+              </button>
+
+              <button
+                type="button"
+                onclick="downloadVCard()"
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-emerald-500 text-slate-800 dark:text-slate-200 font-medium text-sm transition-colors"
+              >
+                <svg
+                  class="w-4 h-4 text-emerald-500"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                  />
+                </svg>
+                Save vCard
+              </button>
+            </div>
+          </div>
+
+          <!-- Quick Engineering Snapshot Card -->
+          <div
+            class="lg:col-span-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 p-6 shadow-sm space-y-5"
+          >
+            <div
+              class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3"
+            >
+              <span
+                class="font-mono text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400"
+                >System Profile</span
+              >
+              <span
+                class="font-mono text-xs text-emerald-600 dark:text-emerald-400"
+                >● Verified CV Data</span
+              >
+            </div>
+
+            <dl class="space-y-3.5 text-sm">
+              <div class="flex justify-between gap-4">
+                <dt class="text-slate-500 dark:text-slate-400">Experience</dt>
+                <dd
+                  class="font-semibold text-slate-900 dark:text-white text-right"
+                >
+                  8+ Years (2015 – Present)
+                </dd>
+              </div>
+              <div class="flex justify-between gap-4">
+                <dt class="text-slate-500 dark:text-slate-400">
+                  Current Focus
+                </dt>
+                <dd
+                  class="font-semibold text-slate-900 dark:text-white text-right"
+                >
+                  Banking APIs &amp; SQL Server
+                </dd>
+              </div>
+              <div class="flex justify-between gap-4">
+                <dt class="text-slate-500 dark:text-slate-400">Education</dt>
+                <dd
+                  class="font-semibold text-slate-900 dark:text-white text-right"
+                >
+                  M.Sc. CS, Njala University
+                </dd>
+              </div>
+              <div class="flex justify-between gap-4">
+                <dt class="text-slate-500 dark:text-slate-400">
+                  Primary Stack
+                </dt>
+                <dd
+                  class="font-mono text-xs text-sky-600 dark:text-sky-400 text-right"
+                >
+                  .NET / C# • Next.js • TS
+                </dd>
+              </div>
+              <div class="flex justify-between gap-4">
+                <dt class="text-slate-500 dark:text-slate-400">Base</dt>
+                <dd
+                  class="font-medium text-slate-900 dark:text-white text-right"
+                >
+                  Sierra Leone
+                </dd>
+              </div>
+            </dl>
+
+            <div
+              class="pt-2 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between no-print"
+            >
+              <button
+                type="button"
+                onclick="window.print()"
+                class="text-xs font-mono text-slate-500 hover:text-sky-500 dark:text-slate-400 dark:hover:text-sky-400 inline-flex items-center gap-1.5 transition-colors"
+              >
+                <svg
+                  class="w-3.5 h-3.5"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"
+                  />
+                </svg>
+                Print / Save PDF Summary
+              </button>
+              <span class="font-mono text-xs text-slate-400">v2026.12</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. FEATURED ARCHITECTURE & SYSTEMS DOMAINS -->
+      <section id="domains" class="space-y-6">
+        <div
+          class="flex flex-col sm:flex-row sm:items-end justify-between gap-4"
+        >
+          <div>
+            <p
+              class="font-mono text-xs uppercase tracking-wider text-sky-600 dark:text-sky-400 mb-1"
+            >
+              Production Footprint
+            </p>
+            <h2
+              class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white"
+            >
+              Systems &amp; Architecture Domains
+            </h2>
+          </div>
+          <p class="text-sm text-slate-500 dark:text-slate-400">
+            Select any domain card to inspect architectural responsibilities.
+          </p>
+        </div>
+
+        <div id="domains-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Populated dynamically from CV-grounded data -->
+        </div>
+      </section>
+
+      <!-- 3. INTERACTIVE TECH STACK & COMPETENCIES MATRIX -->
+      <section id="stack" class="space-y-6">
+        <div
+          class="flex flex-col md:flex-row md:items-end justify-between gap-4"
+        >
+          <div>
+            <p
+              class="font-mono text-xs uppercase tracking-wider text-sky-600 dark:text-sky-400 mb-1"
+            >
+              Technical Matrix
+            </p>
+            <h2
+              class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white"
+            >
+              Core Stack &amp; Infrastructure
+            </h2>
+          </div>
+
+          <!-- Category Filter Tabs -->
+          <div
+            id="stack-filters"
+            class="flex flex-wrap gap-2 no-print"
+            role="tablist"
+            aria-label="Filter technologies by category"
+          >
+            <button
+              type="button"
+              data-filter="all"
+              class="stack-tab active px-3.5 py-1.5 rounded-xl text-xs font-mono font-medium bg-sky-600 text-white transition-colors"
+            >
+              All
+            </button>
+            <button
+              type="button"
+              data-filter="backend"
+              class="stack-tab px-3.5 py-1.5 rounded-xl text-xs font-mono font-medium bg-slate-200/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 hover:bg-sky-500/20 transition-colors"
+            >
+              Backend &amp; APIs
+            </button>
+            <button
+              type="button"
+              data-filter="frontend"
+              class="stack-tab px-3.5 py-1.5 rounded-xl text-xs font-mono font-medium bg-slate-200/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 hover:bg-sky-500/20 transition-colors"
+            >
+              Frontend &amp; Mobile
+            </button>
+            <button
+              type="button"
+              data-filter="data"
+              class="stack-tab px-3.5 py-1.5 rounded-xl text-xs font-mono font-medium bg-slate-200/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 hover:bg-sky-500/20 transition-colors"
+            >
+              Databases &amp; GIS
+            </button>
+            <button
+              type="button"
+              data-filter="cloud"
+              class="stack-tab px-3.5 py-1.5 rounded-xl text-xs font-mono font-medium bg-slate-200/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 hover:bg-sky-500/20 transition-colors"
+            >
+              Cloud, DevOps &amp; Security
+            </button>
+          </div>
+        </div>
+
+        <div
+          id="stack-grid"
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
+        >
+          <!-- Populated via JS -->
+        </div>
+      </section>
+
+      <!-- 4. INTERACTIVE CAREER TIMELINE -->
+      <section id="experience" class="space-y-6">
+        <div
+          class="flex flex-col md:flex-row md:items-end justify-between gap-4"
+        >
+          <div>
+            <p
+              class="font-mono text-xs uppercase tracking-wider text-sky-600 dark:text-sky-400 mb-1"
+            >
+              Career Track Record
+            </p>
+            <h2
+              class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white"
+            >
+              Professional Experience
+            </h2>
+          </div>
+
+          <!-- Sector Filter -->
+          <div id="exp-filters" class="flex flex-wrap gap-2 no-print">
+            <button
+              type="button"
+              data-sector="all"
+              class="exp-tab active px-3.5 py-1.5 rounded-xl text-xs font-mono font-medium bg-sky-600 text-white transition-colors"
+            >
+              All Roles (9)
+            </button>
+            <button
+              type="button"
+              data-sector="fintech"
+              class="exp-tab px-3.5 py-1.5 rounded-xl text-xs font-mono font-medium bg-slate-200/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 hover:bg-sky-500/20 transition-colors"
+            >
+              Banking &amp; FinTech
+            </button>
+            <button
+              type="button"
+              data-sector="govdev"
+              class="exp-tab px-3.5 py-1.5 rounded-xl text-xs font-mono font-medium bg-slate-200/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 hover:bg-sky-500/20 transition-colors"
+            >
+              GovTech &amp; Development
+            </button>
+            <button
+              type="button"
+              data-sector="enterprise"
+              class="exp-tab px-3.5 py-1.5 rounded-xl text-xs font-mono font-medium bg-slate-200/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 hover:bg-sky-500/20 transition-colors"
+            >
+              Education &amp; Enterprise
+            </button>
+          </div>
+        </div>
+
+        <div
+          id="timeline-container"
+          class="relative border-l-2 border-slate-200 dark:border-slate-800 ml-3 sm:ml-4 space-y-6 pl-6 sm:pl-8"
+        >
+          <!-- Populated via JS -->
+        </div>
+      </section>
+
+      <!-- 5. EDUCATION, LANGUAGES & MEMBERSHIPS -->
+      <section id="credentials" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Education Column -->
+        <div
+          class="lg:col-span-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 p-6 sm:p-7 space-y-5"
+        >
+          <div>
+            <p
+              class="font-mono text-xs uppercase tracking-wider text-sky-600 dark:text-sky-400 mb-1"
+            >
+              Academic Background
+            </p>
+            <h3 class="text-xl font-bold text-slate-900 dark:text-white">
+              Education
+            </h3>
+          </div>
+
+          <div class="space-y-4">
+            <div
+              class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800"
+            >
+              <div
+                class="flex flex-wrap items-center justify-between gap-2 mb-1"
+              >
+                <span class="font-semibold text-slate-900 dark:text-white"
+                  >Master of Science in Computer Science</span
+                >
+                <span
+                  class="font-mono text-xs px-2.5 py-0.5 rounded-md bg-sky-500/10 text-sky-600 dark:text-sky-400"
+                  >10/2022 – 02/2025</span
+                >
+              </div>
+              <p class="text-sm text-slate-600 dark:text-slate-400">
+                Njala University, Sierra Leone
+              </p>
+            </div>
+
+            <div
+              class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800"
+            >
+              <div
+                class="flex flex-wrap items-center justify-between gap-2 mb-1"
+              >
+                <span class="font-semibold text-slate-900 dark:text-white"
+                  >Bachelor of Science in Computer Science</span
+                >
+                <span
+                  class="font-mono text-xs px-2.5 py-0.5 rounded-md bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300"
+                  >09/2015 – 01/2021</span
+                >
+              </div>
+              <p class="text-sm text-slate-600 dark:text-slate-400">
+                Njala University, Sierra Leone
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Languages, Community & Publications Column -->
+        <div
+          class="lg:col-span-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 p-6 sm:p-7 space-y-5"
+        >
+          <div>
+            <p
+              class="font-mono text-xs uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-1"
+            >
+              Community &amp; Communication
+            </p>
+            <h3 class="text-xl font-bold text-slate-900 dark:text-white">
+              Memberships, Languages &amp; Output
+            </h3>
+          </div>
+
+          <div class="space-y-4 text-sm">
+            <!-- Languages -->
+            <div
+              class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800 space-y-2"
+            >
+              <div class="font-semibold text-slate-900 dark:text-white">
+                Languages
+              </div>
+              <div
+                class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-slate-600 dark:text-slate-300"
+              >
+                <span
+                  ><strong>English:</strong> Professional Working
+                  Proficiency</span
+                >
+                <span class="font-mono text-xs text-sky-600 dark:text-sky-400"
+                  >C1 Reading • B2–C1 Speaking • B2 Writing</span
+                >
+              </div>
+              <div
+                class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-slate-600 dark:text-slate-300"
+              >
+                <span><strong>Temne:</strong> Mother Tongue</span>
+                <span
+                  class="font-mono text-xs text-emerald-600 dark:text-emerald-400"
+                  >Native (1/1/1)</span
+                >
+              </div>
+            </div>
+
+            <!-- Professional Bodies & Publications -->
+            <ul class="space-y-2.5 text-slate-600 dark:text-slate-300">
+              <li class="flex items-start gap-2.5">
+                <span class="text-sky-500 mt-1">▹</span>
+                <span
+                  ><strong class="text-slate-900 dark:text-white"
+                    >Sierra Leone Developers Community:</strong
+                  >
+                  Active member &amp; mentor supporting software engineering
+                  growth.</span
+                >
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-sky-500 mt-1">▹</span>
+                <span
+                  ><strong class="text-slate-900 dark:text-white"
+                    >Open-Source Collaboration:</strong
+                  >
+                  Contributor to open-source programming forums and
+                  collaborative software projects.</span
+                >
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-sky-500 mt-1">▹</span>
+                <span
+                  ><strong class="text-slate-900 dark:text-white"
+                    >Publications &amp; Reports:</strong
+                  >
+                  Contributed to institutional reports on digital learning
+                  systems and governance transparency.</span
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Domain Detail Modal -->
+    <div
+      id="domain-modal"
+      class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+    >
+      <div
+        class="max-w-xl w-full rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-7 shadow-2xl space-y-5 relative"
+      >
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <span
+              id="modal-tag"
+              class="font-mono text-xs uppercase tracking-wider text-sky-600 dark:text-sky-400"
+            ></span>
+            <h3
+              id="modal-title"
+              class="text-xl font-bold text-slate-900 dark:text-white mt-1"
+            ></h3>
+          </div>
+          <button
+            type="button"
+            onclick="closeDomainModal()"
+            aria-label="Close modal"
+            class="p-2 rounded-xl text-slate-500 hover:text-slate-900 dark:hover:text-white bg-slate-100 dark:bg-slate-800"
+          >
+            <svg
+              class="w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M6 18L18 6M6 6l12 12"
+              />
+            </svg>
+          </button>
+        </div>
+        <p
+          id="modal-summary"
+          class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"
+        ></p>
+        <div>
+          <h4
+            class="font-mono text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5"
+          >
+            Key Engineering Deliverables
+          </h4>
+          <ul
+            id="modal-bullets"
+            class="space-y-2 text-sm text-slate-700 dark:text-slate-200"
+          ></ul>
+        </div>
+        <div
+          id="modal-tech"
+          class="flex flex-wrap gap-2 pt-2 border-t border-slate-200 dark:border-slate-800"
+        ></div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer
+      class="border-t border-slate-200 dark:border-slate-800/80 py-8 mt-12"
+    >
+      <div
+        class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500 dark:text-slate-400"
+      >
+        <div class="font-mono text-xs">
+          &copy; <span id="current-year"></span> Alpha Sorie Kargbo (<span
+            class="text-sky-600 dark:text-sky-400"
+            >@coderPseudoCode</span
+          >) • Sierra Leone
+        </div>
+        <div class="flex items-center gap-5 text-xs font-mono no-print">
+          <a
+            href="https://github.com/coderPseudoCode"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hover:text-sky-500 transition-colors"
+            >GitHub</a
+          >
+          <a
+            href="https://www.linkedin.com/in/alpha-sorie-kargbo-262998179"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hover:text-sky-500 transition-colors"
+            >LinkedIn</a
+          >
+          <button
+            type="button"
+            onclick="copyEmail()"
+            class="hover:text-sky-500 transition-colors"
+          >
+            justalphasorie@gmail.com
+          </button>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./scripts/data/domains.js"></script>
+    <script src="./scripts/data/stack.js"></script>
+    <script src="./scripts/data/experience.js"></script>
+
+    <script src="./scripts/utils.js"></script>
+    <script src="./scripts/script.js"></script>
+    <script>
+      renderDomains();
+      renderStack("all");
+      renderTimeline("all");
+    </script>
+  </body>
+</html>
